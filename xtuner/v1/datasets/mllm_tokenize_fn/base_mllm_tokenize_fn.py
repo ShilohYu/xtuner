@@ -143,6 +143,11 @@ def load_image(image_path: str):
 
 
 def get_image_path(image_path: str, media_root: str):
+    # Petrel cluster URLs already carry the bucket and key; joining them with
+    # media_root would produce an invalid cluster name such as
+    # "/data/h_cluster:s3://bucket/key".
+    if image_path.startswith("h_cluster:s3://"):
+        return image_path
     if image_path.startswith("s3://"):  # for ceph
         image_path = media_root + image_path
     else:  # for local image
